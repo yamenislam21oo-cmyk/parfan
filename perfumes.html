@@ -1,0 +1,1154 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أورا للبرفانات | 300 عطر فاخر بصورهم وتقييماتهم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0a09;
+      --bg-secondary: #141210;
+      --bg-card: #191613;
+      --bg-elevated: #221e1a;
+      --gold: #d4af37;
+      --gold-light: #f0d57c;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --text-primary: #f7f3eb;
+      --text-secondary: #b8b0a2;
+      --text-muted: #7d7569;
+      --border: rgba(212, 175, 55, 0.22);
+      --success: #38b778;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top right, #1f1912 0%, var(--bg-primary) 45%);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Amiri', serif; font-weight: 700; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: #332c23; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 10, 9, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(240, 213, 124, 0.25), transparent 70%);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+    }
+
+    .logo-text strong { display: block; font-size: 1.25rem; color: var(--gold-light); line-height: 1.1; }
+    .logo-text span { font-size: 0.72rem; letter-spacing: 2px; color: var(--text-secondary); }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+    .cart-badge {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #141008;
+      font-weight: 800;
+      font-size: 0.75rem;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.5rem); line-height: 1.2; margin-bottom: 0.8rem; }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--gold-light), var(--gold), #b6891d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { color: var(--text-secondary); max-width: 640px; font-size: 1rem; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 1.1rem 1.5rem;
+      border-radius: var(--radius-md);
+    }
+
+    .stat-item strong { display: block; font-size: 1.35rem; color: var(--gold-light); }
+    .stat-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Section */
+    .section { max-width: 1340px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+
+    .controls-bar {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover { color: var(--text-primary); border-color: var(--border); }
+    .filter-btn.active { background: var(--gold-dim); color: var(--gold-light); border-color: var(--gold); }
+
+    .search-sort { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .input-control {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-control:focus { border-color: var(--gold); }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Grid */
+    .perfumes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .perfume-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #14110e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .img-box {
+      position: relative;
+      height: 175px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #100e0c;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .perfume-card:hover .img-box img { transform: scale(1.05); }
+
+    .cat-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(11, 10, 9, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .num-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 10, 9, 0.78);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .perfume-title { font-size: 1.25rem; line-height: 1.25; }
+    .perfume-sub { font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-bottom: 0.35rem; }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      color: #ffd166;
+      margin-bottom: 0.4rem;
+    }
+
+    .rating-row span.count { color: var(--text-muted); font-size: 0.78rem; }
+
+    .notes-preview {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-price strong { display: block; font-size: 1.08rem; color: var(--gold-light); }
+    .card-price span { font-size: 0.72rem; color: var(--text-muted); }
+
+    .card-actions { display: flex; gap: 0.4rem; }
+
+    .btn-sm {
+      padding: 0.45rem 0.78rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-sm-gold { background: var(--gold); color: #141008; border: none; }
+    .btn-sm-gold:hover { background: var(--gold-light); }
+
+    .btn-sm-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-sm-ghost:hover { color: var(--text-primary); border-color: var(--gold); }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 2.2rem;
+    }
+
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-light); }
+    .page-btn.active { background: var(--gold); color: #141008; border-color: var(--gold); }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Cart Drawer & Modal */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      display: none;
+    }
+
+    .drawer-backdrop.open { display: flex; justify-content: flex-start; }
+    .modal-backdrop.open { display: flex; align-items: center; justify-content: center; padding: 1rem; }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+    }
+
+    .close-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .qty-box { display: flex; align-items: center; gap: 0.35rem; }
+    .qty-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-footer { border-top: 1px solid var(--border); padding-top: 0.9rem; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.45rem; font-size: 0.92rem; color: var(--text-secondary); }
+    .summary-row.total { font-size: 1.12rem; font-weight: 800; color: var(--gold-light); border-top: 1px dashed var(--border); padding-top: 0.45rem; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #141008;
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .notes-box {
+      margin: 0.9rem 0;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .note-line {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .note-line:last-child { border-bottom: none; }
+    .note-label { color: var(--gold-light); font-weight: 700; }
+
+    .user-rate-stars { display: flex; gap: 0.35rem; margin-top: 0.4rem; }
+    .star-pick {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .star-pick:hover { border-color: var(--gold); color: #ffd166; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 200;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--text-primary);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-weight: 700;
+      transform: translateY(110px);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #080706;
+      padding: 1.8rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-mark">✦</div>
+        <div class="logo-text">
+          <strong>أورا للبرفانات</strong>
+          <span>300 SIGNATURE SCENTS</span>
+        </div>
+      </a>
+
+      <button class="icon-btn" id="openCartBtn">
+        <span>🛒 السلة</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">✦ كتالوج متكامل من 300 عطر بصورهم وتقييماتهم</div>
+      <h1>عالم من <span>300 برفان متنوع</span> بين الشرقي والفرنسي والنيش</h1>
+      <p>
+        تصفح 300 توليفة عطرية مختلفة بصورها، تقييمات العملاء، والنوتات العطرية الكاملة، مع إمكانية تقييم أي عطر وإضافته للسلة مباشرة.
+      </p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <strong>300</strong>
+        <span>عطر متنوع</span>
+      </div>
+      <div class="stat-item">
+        <strong>6</strong>
+        <span>عائلات عطرية</span>
+      </div>
+      <div class="stat-item">
+        <strong>★ 4.7+</strong>
+        <span>متوسط التقييمات</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="controls-bar">
+      <div class="filter-tabs" id="categoryTabs">
+        <button class="filter-btn active" data-category="all">الكل (300)</button>
+        <button class="filter-btn" data-category="oud">شرقي وخشبي</button>
+        <button class="filter-btn" data-category="fresh">منعش وحمضي</button>
+        <button class="filter-btn" data-category="sweet">عنبر وفانيليا</button>
+        <button class="filter-btn" data-category="floral">زهري فاخر</button>
+        <button class="filter-btn" data-category="leather">جلدي وتابلي</button>
+        <button class="filter-btn" data-category="fruity">فواكه ومسك</button>
+      </div>
+
+      <div class="search-sort">
+        <input type="search" id="searchInput" class="input-control" placeholder="ابحث بالاسم أو النوتة (عود، مسك، ورد، عنبر)..." />
+        <select id="sortSelect" class="input-control">
+          <option value="default">الترتيب الافتراضي (1 - 300)</option>
+          <option value="rating-desc">الأعلى تقييماً ★</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsCount">جاري تحميل 300 عطر...</span>
+      <span id="pageIndicator">صفحة 1</span>
+    </div>
+
+    <div class="perfumes-grid" id="perfumesGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" onclick="event.stopPropagation()">
+      <div>
+        <div class="drawer-header">
+          <h3>سلة المشتريات</h3>
+          <button class="close-btn" id="closeCartBtn">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="summary-row total">
+          <span>الإجمالي</span>
+          <span id="totalText">0 ج.م</span>
+        </div>
+        <button class="btn-primary" id="checkoutBtn" style="width:100%; margin-top:0.7rem;">تأكيد الطلب</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Details & Rating Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalContent" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>© <span id="year"></span> دار أورا للبرفانات — كتالوج 300 عطر بصورهم وتقييماتهم</p>
+  </footer>
+
+  <script>
+    const TOTAL_PERFUMES = 300;
+    const PER_PAGE = 24;
+
+    const CATEGORIES = [
+      { key: "oud", label: "شرقي وخشبي" },
+      { key: "fresh", label: "منعش وحمضي" },
+      { key: "sweet", label: "عنبر وفانيليا" },
+      { key: "floral", label: "زهري فاخر" },
+      { key: "leather", label: "جلدي وتابلي" },
+      { key: "fruity", label: "فواكه ومسك" }
+    ];
+
+    const ARABIC_PREFIXES = [
+      "سلطان", "ليالي", "رويال", "نوار", "أورا", "سحر", "أمير", "فخامة",
+      "وهج", "همس", "عبير", "كنز", "مجد", "ياقوت", "زمرد", "أطياب",
+      "ديوان", "قصر", "نبض", "سحاب"
+    ];
+
+    const ARABIC_CORES = [
+      "العود الكمبودي", "العنبر الذهبي", "المسك الأبيض", "الورد الطائفي",
+      "الفانيليا المدغشقرية", "خشب الصندل", "الزعفران الملكي", "البرغموت الإيطالي",
+      "الباتشولي المعتق", "الجلود المدخنة", "الياسمين الليلي", "الهيل والتوابل",
+      "الأرز الأطلسي", "الليتشي والتوت", "البخور الشرقي", "النيرولي المنعش"
+    ];
+
+    const CONCENTRATIONS = ["EDP 20%", "EDP 22%", "Extrait 28%", "Extrait 30%", "Parfum 25%"];
+    const VOLUMES = ["50 مل", "100 مل", "150 مل", "200 مل"];
+
+    const NOTES_POOL = {
+      oud: {
+        top: ["زعفران", "هيل", "قرفة سيلانية", "فلفل وردي"],
+        heart: ["عود كمبودي", "عود لاوسي", "ورد دمشقي", "بخور"],
+        base: ["عنبر ذهبي", "خشب صندل", "باتشولي", "مسك أسود"]
+      },
+      fresh: {
+        top: ["برغموت", "ليمون صقلي", "جريب فروت", "نعناع بري"],
+        heart: ["نيرولي", "إكليل الجبل", "لافندر", "شاي أخضر"],
+        base: ["أخشاب الأرز", "مسك أبيض", "أمبروكسان", "فيتيفر"]
+      },
+      sweet: {
+        top: ["كمثرى", "لوز محمص", "كراميل", "تفاح أحمر"],
+        heart: ["قرفة", "ياسمين", "توت داكن", "عسل أبيض"],
+        base: ["فانيليا مدغشقر", "عنبر دافئ", "بنزوين", "حبوب التونكا"]
+      },
+      floral: {
+        top: ["ليتشي", "برغموت", "فلفل وردي", "كمثرى"],
+        heart: ["ورد طائفي", "فاوانيا", "ماغنوليا", "سوسن"],
+        base: ["مسك", "خشب صندل", "باتشولي خفيف", "عنبر ناعم"]
+      },
+      leather: {
+        top: ["فلفل أسود", "جوزة الطيب", "برغموت", "مريمية"],
+        heart: ["جلود فاخرة", "تبغ مدخن", "زعفران", "إبرة الراعي"],
+        base: ["خشب الغاياك", "فيتيفر", "عنبر داكن", "جلد سويدي"]
+      },
+      fruity: {
+        top: ["مانجو", "توت أحمر", "أناناس", "يوسفي"],
+        heart: ["وردة بيضاء", "زهر البرتقال", "خوخ", "فريزيا"],
+        base: ["مسك نقي", "فانيليا", "خشب أرز", "عنبر فاتح"]
+      }
+    };
+
+    // صور فنية عالية الجودة لمشاهد العطور والزجاجات والزهور/الأخشاب المرتبطة بالعائلة العطرية
+    const CATEGORY_IMAGES = {
+      oud: [
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=75"
+      ],
+      fresh: [
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=75"
+      ],
+      sweet: [
+        "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=75"
+      ],
+      floral: [
+        "https://images.unsplash.com/photo-1588405740880-20d91a56f105?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1610461888750-10bfc601b874?auto=format&fit=crop&w=600&q=75"
+      ],
+      leather: [
+        "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=75"
+      ],
+      fruity: [
+        "https://images.unsplash.com/photo-1615634262415-bb024bd17226?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=75",
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=75"
+      ]
+    };
+
+    // صورة SVG احتياطية مدمجة (لا تعتمد على الإنترنت) في حال انقطع الاتصال أو تعذر تحميل الصورة
+    function fallbackImageDataUri(title, catLabel) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#261f16"/>
+              <stop offset="100%" stop-color="#110e0b"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#g)"/>
+          <circle cx="300" cy="175" r="95" fill="rgba(212,175,55,0.14)" stroke="#d4af37" stroke-opacity="0.35"/>
+          <rect x="266" y="108" width="68" height="115" rx="14" fill="rgba(212,175,55,0.22)" stroke="#f0d57c" stroke-width="2"/>
+          <rect x="285" y="86" width="30" height="22" rx="4" fill="#d4af37"/>
+          <text x="300" y="275" text-anchor="middle" fill="#f0d57c" font-family="sans-serif" font-size="22" font-weight="bold">${title.replace(/[<>&"]/g, "")}</text>
+          <text x="300" y="305" text-anchor="middle" fill="#b8b0a2" font-family="sans-serif" font-size="15">${catLabel.replace(/[<>&"]/g, "")}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function pick(arr, idx) {
+      return arr[idx % arr.length];
+    }
+
+    function generate300Perfumes() {
+      const list = [];
+      for (let i = 1; i <= TOTAL_PERFUMES; i++) {
+        const catObj = CATEGORIES[(i - 1) % CATEGORIES.length];
+        const prefix = pick(ARABIC_PREFIXES, i * 3);
+        const core = pick(ARABIC_CORES, i * 7 + 2);
+        const editionNum = Math.ceil(i / 6);
+        const name = `${prefix} ${core} #${i}`;
+        const subtitle = `${catObj.key.toUpperCase()} COLLECTION • NO. ${String(i).padStart(3, "0")}`;
+        const concentration = pick(CONCENTRATIONS, i * 5);
+        const volume = pick(VOLUMES, i * 2);
+        const price = 850 + ((i * 73) % 2400);
+
+        const pool = NOTES_POOL[catObj.key];
+        const topNotes = `${pick(pool.top, i)}، ${pick(pool.top, i + 1)}`;
+        const heartNotes = `${pick(pool.heart, i + 2)}، ${pick(pool.heart, i + 3)}`;
+        const baseNotes = `${pick(pool.base, i + 1)}، ${pick(pool.base, i + 4)}`;
+
+        const baseRating = Number((4.1 + ((i * 17) % 9) * 0.1).toFixed(1));
+        const reviewsCount = 24 + ((i * 37) % 420);
+
+        const catImgs = CATEGORY_IMAGES[catObj.key];
+        const image = pick(catImgs, i);
+
+        list.push({
+          id: i,
+          name,
+          subtitle,
+          category: catObj.key,
+          categoryLabel: catObj.label,
+          concentration,
+          volume,
+          price,
+          rating: baseRating,
+          reviewsCount,
+          topNotes,
+          heartNotes,
+          baseNotes,
+          image,
+          fallback: fallbackImageDataUri(name, catObj.label),
+          description: `عطر ${name} من فئة ${catObj.label} بتركيز ${concentration} وحجم ${volume}، يفتتح بنفحات ${topNotes} ويتطور إلى قلب ${heartNotes} ليستقر على قاعدة ${baseNotes}.`
+        });
+      }
+      return list;
+    }
+
+    const PERFUMES = generate300Perfumes();
+
+    let state = {
+      category: "all",
+      search: "",
+      sort: "default",
+      page: 1,
+      cart: JSON.parse(localStorage.getItem("aura300_cart") || "[]"),
+      customRatings: JSON.parse(localStorage.getItem("aura300_ratings") || "{}")
+    };
+
+    const perfumesGrid = document.getElementById("perfumesGrid");
+    const paginationEl = document.getElementById("pagination");
+    const resultsCountEl = document.getElementById("resultsCount");
+    const pageIndicatorEl = document.getElementById("pageIndicator");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const toastEl = document.getElementById("toast");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function formatPrice(amount) {
+      return `${Number(amount).toLocaleString("ar-EG")} ج.م`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function getPerfumeRating(p) {
+      const userStars = state.customRatings[p.id];
+      if (!userStars || !userStars.length) {
+        return { avg: p.rating, count: p.reviewsCount };
+      }
+      const sumUser = userStars.reduce((a, b) => a + b, 0);
+      const totalCount = p.reviewsCount + userStars.length;
+      const avg = ((p.rating * p.reviewsCount + sumUser) / totalCount).toFixed(1);
+      return { avg: Number(avg), count: totalCount };
+    }
+
+    function renderStarsText(score) {
+      const full = Math.round(score);
+      return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+    }
+
+    function getFilteredList() {
+      const q = state.search.trim().toLowerCase();
+      let filtered = PERFUMES.filter((p) => {
+        const matchCat = state.category === "all" || p.category === state.category;
+        const matchText =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.categoryLabel.toLowerCase().includes(q) ||
+          p.topNotes.toLowerCase().includes(q) ||
+          p.heartNotes.toLowerCase().includes(q) ||
+          p.baseNotes.toLowerCase().includes(q) ||
+          String(p.id) === q;
+        return matchCat && matchText;
+      });
+
+      if (state.sort === "rating-desc") {
+        filtered.sort((a, b) => getPerfumeRating(b).avg - getPerfumeRating(a).avg);
+      } else if (state.sort === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sort === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+      return filtered;
+    }
+
+    function renderGridAndPagination() {
+      const list = getFilteredList();
+      const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (state.page > totalPages) state.page = 1;
+
+      const start = (state.page - 1) * PER_PAGE;
+      const pageItems = list.slice(start, start + PER_PAGE);
+
+      resultsCountEl.textContent = `إجمالي النتائج: ${list.length} عطر`;
+      pageIndicatorEl.textContent = `صفحة ${state.page} من ${totalPages}`;
+
+      if (!pageItems.length) {
+        perfumesGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; background:var(--bg-secondary); border-radius:var(--radius-md); border:1px solid var(--border);">لا توجد نتائج مطابقة.</div>`;
+        paginationEl.innerHTML = "";
+        return;
+      }
+
+      perfumesGrid.innerHTML = pageItems
+        .map((p) => {
+          const r = getPerfumeRating(p);
+          return `
+            <article class="perfume-card">
+              <div>
+                <div class="img-box">
+                  <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='${p.fallback}';" />
+                  <span class="cat-pill">${p.categoryLabel}</span>
+                  <span class="num-pill">#${p.id}</span>
+                </div>
+
+                <h3 class="perfume-title" style="margin-top:0.65rem;">${p.name}</h3>
+                <div class="perfume-sub">${p.concentration} • ${p.volume}</div>
+
+                <div class="rating-row">
+                  <span>${renderStarsText(r.avg)}</span>
+                  <strong style="color:var(--text-primary);">${r.avg}</strong>
+                  <span class="count">(${r.count} تقييم)</span>
+                </div>
+
+                <p class="notes-preview">${p.topNotes} — ${p.heartNotes} — ${p.baseNotes}</p>
+              </div>
+
+              <div class="card-footer">
+                <div class="card-price">
+                  <strong>${formatPrice(p.price)}</strong>
+                  <span>متوفر</span>
+                </div>
+                <div class="card-actions">
+                  <button class="btn-sm btn-sm-ghost" onclick="openModal(${p.id})">تفاصيل وتقييم</button>
+                  <button class="btn-sm btn-sm-gold" onclick="addToCart(${p.id})">+ أضف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      if (totalPages <= 1) {
+        paginationEl.innerHTML = "";
+        return;
+      }
+
+      let html = `<button class="page-btn" ${state.page === 1 ? "disabled" : ""} onclick="goPage(${state.page - 1})">السابق</button>`;
+
+      const windowSize = 2;
+      const startPage = Math.max(1, state.page - windowSize);
+      const endPage = Math.min(totalPages, state.page + windowSize);
+
+      if (startPage > 1) {
+        html += `<button class="page-btn" onclick="goPage(1)">1</button>`;
+        if (startPage > 2) html += `<span style="color:var(--text-muted); padding:0 0.25rem;">...</span>`;
+      }
+
+      for (let p = startPage; p <= endPage; p++) {
+        html += `<button class="page-btn ${p === state.page ? "active" : ""}" onclick="goPage(${p})">${p}</button>`;
+      }
+
+      if (endPage < totalPages) {
+        if (endPage < totalPages - 1) html += `<span style="color:var(--text-muted); padding:0 0.25rem;">...</span>`;
+        html += `<button class="page-btn" onclick="goPage(${totalPages})">${totalPages}</button>`;
+      }
+
+      html += `<button class="page-btn" ${state.page === totalPages ? "disabled" : ""} onclick="goPage(${state.page + 1})">التالي</button>`;
+      paginationEl.innerHTML = html;
+    }
+
+    function goPage(page) {
+      state.page = page;
+      renderGridAndPagination();
+      window.scrollTo({ top: document.querySelector(".controls-bar").offsetTop - 80, behavior: "smooth" });
+    }
+
+    function openModal(id) {
+      const p = PERFUMES.find((item) => item.id === id);
+      if (!p) return;
+      const r = getPerfumeRating(p);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <span class="cat-pill" style="position:static;">#${p.id} • ${p.categoryLabel}</span>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <img class="modal-img" src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='${p.fallback}';" />
+
+        <h2 style="font-size:1.9rem; color:var(--gold-light);">${p.name}</h2>
+        <div class="rating-row" style="margin:0.35rem 0 0.7rem;">
+          <span style="font-size:1rem;">${renderStarsText(r.avg)}</span>
+          <strong style="color:var(--text-primary);">${r.avg} / 5</strong>
+          <span class="count">(${r.count} تقييم)</span>
+        </div>
+
+        <p style="color:var(--text-secondary); font-size:0.94rem;">${p.description}</p>
+
+        <div class="notes-box">
+          <div class="note-line"><span class="note-label">النوتات العليا</span><span>${p.topNotes}</span></div>
+          <div class="note-line"><span class="note-label">نوتات القلب</span><span>${p.heartNotes}</span></div>
+          <div class="note-line"><span class="note-label">نوتات القاعدة</span><span>${p.baseNotes}</span></div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <strong style="font-size:0.9rem; color:var(--gold-light);">قيّم هذا العطر:</strong>
+          <div class="user-rate-stars">
+            ${[1, 2, 3, 4, 5]
+              .map((s) => `<button class="star-pick" onclick="ratePerfume(${p.id}, ${s})">${s} ★</button>`)
+              .join("")}
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+          <strong style="font-size:1.3rem; color:var(--gold-light);">${formatPrice(p.price)}</strong>
+          <button class="btn-primary" onclick="addToCart(${p.id}); closeModal();">إضافة للسلة</button>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    function ratePerfume(id, stars) {
+      if (!state.customRatings[id]) state.customRatings[id] = [];
+      state.customRatings[id].push(stars);
+      localStorage.setItem("aura300_ratings", JSON.stringify(state.customRatings));
+      renderGridAndPagination();
+      openModal(id);
+      showToast(`تم تسجيل تقييمك (${stars} نجوم)`);
+    }
+
+    function saveCart() {
+      localStorage.setItem("aura300_cart", JSON.stringify(state.cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const p = PERFUMES.find((item) => item.id === id);
+      if (!p) return;
+      const found = state.cart.find((item) => item.id === id);
+      if (found) found.qty += 1;
+      else state.cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      saveCart();
+      showToast(`تمت إضافة "${p.name}" للسلة`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = state.cart.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function renderCart() {
+      const cartItemsEl = document.getElementById("cartItems");
+      const cartCountEl = document.getElementById("cartCount");
+      cartCountEl.textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+
+      if (!state.cart.length) {
+        cartItemsEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem 0;">السلة فارغة.</p>`;
+      } else {
+        cartItemsEl.innerHTML = state.cart
+          .map(
+            (i) => `
+            <div class="cart-item">
+              <div>
+                <strong style="display:block; font-size:0.92rem;">${i.name}</strong>
+                <span style="color:var(--gold-light); font-size:0.84rem;">${formatPrice(i.price * i.qty)}</span>
+              </div>
+              <div class="qty-box">
+                <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+                <span style="min-width:18px; text-align:center;">${i.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("totalText").textContent = formatPrice(total);
+    }
+
+    // Listeners
+    document.getElementById("categoryTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.category = btn.dataset.category;
+      state.page = 1;
+      renderGridAndPagination();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.page = 1;
+      renderGridAndPagination();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      state.page = 1;
+      renderGridAndPagination();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => cartBackdrop.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    cartBackdrop.addEventListener("click", () => cartBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", closeModal);
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("السلة فارغة");
+        return;
+      }
+      state.cart = [];
+      saveCart();
+      cartBackdrop.classList.remove("open");
+      showToast("تم تأكيد طلبك بنجاح!");
+    });
+
+    // Init
+    renderGridAndPagination();
+    renderCart();
+  </script>
+</body>
+</html>
